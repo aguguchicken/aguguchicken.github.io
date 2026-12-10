@@ -1,0 +1,64 @@
+// 在这里修改昵称、简介、手记和项目。文字放在引号里，项目之间保留逗号。
+window.siteContent = {
+  siteName: '向野手记',
+  name: '向野',
+  intro: '这里收集我的学习笔记、小项目，以及日常里想留住的发现。',
+  about: '我喜欢把刚学会的东西写下来，也喜欢动手做些小东西。这个网站就是我的第一份作品。',
+  showDemoLabel: true,
+  cover: {
+    src: './cover.webp',
+    alt: '一条小径沿着海边山坡蜿蜒向远处',
+  },
+  // 填好链接后，网站会在「关于我」里显示它们。
+  github: '', // 例如 'https://github.com/你的GitHub用户名'
+  email: '', // 填入愿意公开的邮箱地址
+
+  notes: [
+    {
+      id: 'first-site', // 文章的唯一标记，例如 my-first-post
+      date: '2026-12-10', // 年-月-日
+      category: '建站',
+      title: '我的第一个网站是怎么搭起来的',
+      paragraphs: [
+        '先写一个可以在浏览器里打开的页面。HTML 负责页面结构，CSS 决定排版和颜色，JavaScript 负责把手记和项目显示出来。',
+        '做完第一个版本后，再试试把网页发布到 GitHub Pages。有了网址，就可以请朋友用手机打开看看。',
+      ],
+    },
+    {
+      id: 'learning-notes',
+      date: '2026-12-08',
+      category: '学习',
+      title: '给学习笔记留一条线索',
+      paragraphs: [
+        '每份笔记从一个具体问题开始，再记下自己试过的办法。即使当时没解决，下一次也知道可以从哪里接着做。',
+        '最后留一个能复现的例子。过几天回头读，还能用它检验自己有没有真正弄懂。',
+      ],
+    },
+    {
+      id: 'what-to-keep',
+      date: '2026-12-06',
+      category: '随笔',
+      title: '我想在这里留下些什么',
+      paragraphs: [
+        '有些小发现，当天觉得有意思，一周后就忘了。把它们写下来，日后翻看时，大概还能想起当时在好奇些什么。',
+      ],
+    },
+  ],
+
+  projects: [
+    {
+      mark: '⌘',
+      title: '个人主页',
+      description: '用 HTML、CSS 和 JavaScript 做的第一个网站，收录我的手记和小项目。',
+      linkText: '读建站记录',
+      url: '#first-site',
+    },
+    {
+      mark: '▤',
+      title: '学习笔记',
+      description: '从遇到的问题出发，把试过的办法和例子整理成随时能翻看的笔记。',
+      linkText: '读笔记方法',
+      url: '#learning-notes',
+    },
+  ],
+};
