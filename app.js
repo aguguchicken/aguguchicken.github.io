@@ -2,23 +2,14 @@
 
 const content = window.siteContent;
 const notes = [...content.notes].sort((a, b) => b.date.localeCompare(a.date));
-const noteList = document.querySelector('#note-list');
-const filters = document.querySelector('#note-filters');
+const studyNotes = document.querySelector('#study-notes');
+const entertainmentNotes = document.querySelector('#entertainment-notes');
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
-}
-
-function selectCategory(category) {
-  for (const button of filters.children) {
-    button.setAttribute('aria-pressed', String(button.dataset.category === category));
-  }
-  for (const note of noteList.children) {
-    note.hidden = Boolean(category && note.dataset.category !== category);
-  }
 }
 
 for (const node of document.querySelectorAll('[data-text]')) {
@@ -31,36 +22,27 @@ const cover = document.querySelector('#cover');
 cover.setAttribute('src', content.cover.src);
 cover.alt = content.cover.alt;
 
-for (const category of ['', ...new Set(notes.map(note => note.category))]) {
-  const button = element('button', 'filter', category || '全部');
-  button.type = 'button';
-  button.dataset.category = category;
-  button.addEventListener('click', () => selectCategory(category));
-  filters.append(button);
-}
-
 for (const note of notes) {
   const details = element('details', 'note');
   details.id = note.id;
-  details.dataset.category = note.category;
 
   const summary = element('summary', 'note-summary');
   const date = element('time', 'note-date', note.date.replaceAll('-', '.'));
   date.dateTime = note.date;
   const marker = element('span', 'note-toggle');
   marker.setAttribute('aria-hidden', 'true');
-  summary.append(date, element('span', 'note-title', note.title), element('span', 'note-category', note.category), marker);
+  summary.append(date, element('span', 'note-title', note.title), marker);
 
   const body = element('div', 'note-body');
   for (const paragraph of note.paragraphs) body.append(element('p', '', paragraph));
   details.append(summary, body);
-  noteList.append(details);
+  // 旧版内容里的「随笔」也归到娱乐。
+  const list = ['娱乐', '随笔'].includes(note.category) ? entertainmentNotes : studyNotes;
+  list.append(details);
 }
-if (notes.length === 0) {
-  filters.hidden = true;
-  noteList.append(element('p', 'empty', '手记写好后会出现在这里。'));
+for (const list of [studyNotes, entertainmentNotes]) {
+  if (list.children.length === 0) list.append(element('p', 'empty', '暂时没有手记。'));
 }
-selectCategory('');
 
 const projectList = document.querySelector('#project-list');
 for (const project of content.projects) {
@@ -92,8 +74,7 @@ profile.hidden = profile.children.length === 0;
 function openLinkedNote() {
   const id = location.hash.slice(1);
   const note = document.getElementById(id);
-  if (note?.parentElement !== noteList) return;
-  if (note.hidden) selectCategory('');
+  if (!note?.matches('#notes details.note')) return;
   note.open = true;
   note.querySelector('summary').focus({ preventScroll: true });
   note.scrollIntoView({ block: 'start' });
@@ -105,66 +86,3 @@ projectList.addEventListener('click', event => {
   if (link?.getAttribute('href') === location.hash) openLinkedNote();
 });
 openLinkedNote();
-
-const modeButtons = document.querySelectorAll('[data-focus-minutes]');
-const focusTime = document.querySelector('#focus-time');
-const focusStatus = document.querySelector('#focus-status');
-const focusStart = document.querySelector('#focus-start');
-const focusReset = document.querySelector('#focus-reset');
-let duration = Number(modeButtons[0].dataset.focusMinutes) * 60_000;
-let remaining = duration;
-let deadline = 0;
-let tick;
-
-function showRemainingTime() {
-  const seconds = Math.ceil(remaining / 1_000);
-  const minutesText = String(Math.floor(seconds / 60)).padStart(2, '0');
-  const secondsText = String(seconds % 60).padStart(2, '0');
-  focusTime.value = `${minutesText}:${secondsText}`;
-}
-
-function stopClock(label, status) {
-  window.clearInterval(tick);
-  deadline = 0;
-  focusStart.textContent = label;
-  focusStatus.textContent = status;
-  showRemainingTime();
-}
-
-function updateClock() {
-  remaining = Math.max(0, deadline - Date.now());
-  if (remaining === 0) {
-    stopClock('重新开始', '时间到');
-    return;
-  }
-  showRemainingTime();
-}
-
-focusStart.addEventListener('click', () => {
-  if (deadline) {
-    updateClock();
-    if (deadline) stopClock('继续', '已暂停');
-    return;
-  }
-  if (remaining === 0) remaining = duration;
-  deadline = Date.now() + remaining;
-  focusStart.textContent = '暂停';
-  focusStatus.textContent = '计时中';
-  showRemainingTime();
-  tick = window.setInterval(updateClock, 250);
-});
-
-focusReset.addEventListener('click', () => {
-  remaining = duration;
-  stopClock('开始', '已重置');
-});
-
-for (const button of modeButtons) {
-  button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    for (const option of modeButtons) option.setAttribute('aria-pressed', String(option === button));
-    duration = Number(button.dataset.focusMinutes) * 60_000;
-    remaining = duration;
-    stopClock('开始', '准备就绪');
-  });
-}

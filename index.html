@@ -18,7 +18,6 @@
       <nav aria-label="主导航">
         <a href="#notes">手记</a>
         <a href="#projects">项目</a>
-        <a href="#tools">工具</a>
         <a href="#about">关于</a>
       </nav>
     </div>
@@ -36,43 +35,28 @@
         </div>
       </div>
       <figure class="hero-figure">
-        <img id="cover" src="./cover.webp" alt="一条小径沿着海边山坡蜿蜒向远处" width="1536" height="1024" fetchpriority="high">
+        <img id="cover" src="./ha%20wo.jpg" alt="一位戴着蓝色花冠、伸着双手的白发角色插画" width="1167" height="1200" fetchpriority="high">
       </figure>
     </section>
 
     <section id="notes" class="section" aria-labelledby="notes-title">
       <div class="section-heading">
-        <h2 id="notes-title">最近手记</h2>
-        <div id="note-filters" class="filters" role="group" aria-label="按分类筛选手记"></div>
+        <h2 id="notes-title">手记</h2>
       </div>
-      <div id="note-list" class="note-list"></div>
+      <section class="notes-group" aria-labelledby="study-title">
+        <h3 id="study-title">学习</h3>
+        <div id="study-notes"></div>
+      </section>
+      <section class="notes-group" aria-labelledby="entertainment-title">
+        <h3 id="entertainment-title">娱乐</h3>
+        <div id="entertainment-notes"></div>
+      </section>
       <noscript><p>请启用浏览器的 JavaScript 以查看手记和项目。</p></noscript>
     </section>
 
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title">做过的小项目</h2></div>
       <div id="project-list" class="project-list"></div>
-    </section>
-
-    <section id="tools" class="section" aria-labelledby="tools-title">
-      <div class="section-heading"><h2 id="tools-title">生活工具</h2></div>
-      <div class="focus-card">
-        <div>
-          <h3 id="focus-title">专注计时</h3>
-          <div class="focus-modes" role="group" aria-label="计时模式">
-            <button type="button" data-focus-minutes="25" aria-pressed="true">专注 25 分钟</button>
-            <button type="button" data-focus-minutes="5" aria-pressed="false">休息 5 分钟</button>
-          </div>
-          <p id="focus-status" class="focus-status" role="status">准备就绪</p>
-        </div>
-        <div class="focus-clock">
-          <output id="focus-time" role="timer" aria-label="剩余时间">25:00</output>
-          <div class="focus-actions">
-            <button type="button" id="focus-start">开始</button>
-            <button type="button" id="focus-reset">重置</button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section id="about" class="about" aria-labelledby="about-title">

@@ -1,23 +1,23 @@
 // 在这里修改昵称、简介、手记和项目。文字放在引号里，项目之间保留逗号。
 window.siteContent = {
-  siteName: '向野手记',
-  name: '向野',
-  intro: '这里收集我的学习笔记、小项目，以及日常里想留住的发现。',
-  about: '我喜欢把刚学会的东西写下来，也喜欢动手做些小东西。这个网站就是我的第一份作品。',
+  siteName: '一只咕咕叽的主页',
+  name: '一只咕咕叽',
+  intro: '我是太刀和弹反高手',
+  about: '联系咕咕',
   showDemoLabel: true,
   cover: {
-    src: './cover.webp',
-    alt: '一条小径沿着海边山坡蜿蜒向远处',
+    src: './ha%20wo.jpg',
+    alt: '一位戴着蓝色花冠、伸着双手的白发角色插画',
   },
   // 填好链接后，网站会在「关于我」里显示它们。
-  github: '', // 例如 'https://github.com/你的GitHub用户名'
-  email: '', // 填入愿意公开的邮箱地址
+  github: 'https://github.com/aguguchicken', // 例如 'https://github.com/你的GitHub用户名'
+  email: '2752057321@qq.com', // 填入愿意公开的邮箱地址
 
   notes: [
     {
       id: 'first-site', // 文章的唯一标记，例如 my-first-post
       date: '2026-12-10', // 年-月-日
-      category: '建站',
+      category: '学习', // 选择「学习」或「娱乐」
       title: '我的第一个网站是怎么搭起来的',
       paragraphs: [
         '先写一个可以在浏览器里打开的页面。HTML 负责页面结构，CSS 决定排版和颜色，JavaScript 负责把手记和项目显示出来。',
@@ -37,7 +37,7 @@ window.siteContent = {
     {
       id: 'what-to-keep',
       date: '2026-12-06',
-      category: '随笔',
+      category: '娱乐',
       title: '我想在这里留下些什么',
       paragraphs: [
         '有些小发现，当天觉得有意思，一周后就忘了。把它们写下来，日后翻看时，大概还能想起当时在好奇些什么。',
