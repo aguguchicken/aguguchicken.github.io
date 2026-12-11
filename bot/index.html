@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-model="gwen">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1535">
+  <title>小小格温的舞台</title>
+  <script>
+    if (new URLSearchParams(location.search).get('model') === 'ahri') {
+      document.documentElement.dataset.model = 'ahri';
+      document.querySelector('meta[name="theme-color"]').content = '#210e18';
+    }
+  </script>
+  <link rel="stylesheet" href="./stage.css">
+  <script type="module" src="./vendor/model-viewer.min.js"></script>
+  <script src="./models.js" defer></script>
+  <script src="./stage.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../index.html">返回主页</a>
+    <span id="model-name">小小格温</span>
+  </header>
+
+  <main class="layout">
+    <section id="stage" class="stage" aria-label="3D 模型舞台">
+      <div class="spotlight" aria-hidden="true"></div>
+      <div class="platform" aria-hidden="true"></div>
+      <model-viewer id="stage-model" alt="三维模型"
+        camera-controls disable-pan disable-zoom disable-tap interaction-prompt="none" touch-action="pan-y"
+        animation-crossfade-duration="160"
+        camera-orbit="0deg 60deg auto" field-of-view="31deg"
+        min-camera-orbit="-180deg 60deg auto" max-camera-orbit="180deg 60deg auto"
+        shadow-intensity="0" loading="eager">
+        <div class="model-progress" slot="progress-bar"></div>
+      </model-viewer>
+      <p id="model-status" class="model-status" role="status">正在加载模型…</p>
+      <p id="rotate-hint" class="rotate-hint" hidden>左右拖动旋转</p>
+    </section>
+
+    <section class="controls" aria-labelledby="actions-title">
+      <header class="controls-heading">
+        <h1 id="actions-title">模型动作</h1>
+        <button id="reset-animation" class="reset" type="button" disabled>回到待机</button>
+      </header>
+      <div id="action-list" class="action-list"></div>
+      <p id="playback-status" class="playback-status" role="status">等待模型加载</p>
+      <noscript><p class="playback-status">请启用 JavaScript 以加载动作。</p></noscript>
+    </section>
+  </main>
+</body>
+</html>
