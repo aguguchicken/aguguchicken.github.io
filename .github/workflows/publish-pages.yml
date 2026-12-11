@@ -1,0 +1,50 @@
+name: Publish website ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - website.zip
+      - .github/workflows/publish-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Extract the website into an empty directory
+        id: site
+        run: |
+          site_dir="$(mktemp -d "${RUNNER_TEMP}/pages-site.XXXXXX")"
+          python3 -m zipfile -e website.zip "$site_dir"
+          test -f "$site_dir/index.html"
+          printf 'path=%s\n' "$site_dir" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ steps.site.outputs.path }}
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
