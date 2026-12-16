@@ -32,12 +32,23 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Extract the website into an empty directory
+      - name: Assemble website and optional v5 web editions
         id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           site_dir="$(mktemp -d "${RUNNER_TEMP}/pages-site.XXXXXX")"
           python3 -m zipfile -e website.zip "$site_dir"
           test -f "$site_dir/index.html"
+          if test -f "$site_dir/works-v5.sha256"; then
+            gh release download works-v5 --repo "$GITHUB_REPOSITORY" --pattern 'works-v5.zip' --dir "$RUNNER_TEMP"
+            (cd "$RUNNER_TEMP" && sha256sum --check "$site_dir/works-v5.sha256")
+            python3 -m zipfile -e "$RUNNER_TEMP/works-v5.zip" "$site_dir"
+            test -s "$site_dir/innsmouth/index.html"
+            test -s "$site_dir/mountains/index.wasm"
+            test -s "$site_dir/mountains/index.pck"
+          fi
           printf 'path=%s\n' "$site_dir" >> "$GITHUB_OUTPUT"
 
       - name: Upload the website
